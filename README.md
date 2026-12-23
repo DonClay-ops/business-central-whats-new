@@ -1,4 +1,4 @@
-# A day at CRONUS with the new Business Central
+# A day at work with the new Business Central
 
 A scroll-through 3D look at what is new in Dynamics 365 Business Central, by [Clay Fernandes](https://www.linkedin.com/in/clayfernandes/), Business Development Manager at Business Experts MEA. Made with Claude Opus 5.6.
 

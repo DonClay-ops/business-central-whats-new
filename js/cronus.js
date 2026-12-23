@@ -1,4 +1,4 @@
-/* CRONUS headquarters: a cutaway model. Scroll position moves the camera and the time of day. */
+/* The office: a cutaway model. Scroll position moves the camera and the time of day. */
 (async () => {
   const stage = document.getElementById('stage'), stops = [...document.querySelectorAll('[data-stop]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -146,7 +146,7 @@
   /* roof */
   const top = F2 + HT + .14;
   [-4.95, -.55].forEach(x => { const g = group(x, top, -.4); const s = box(1.25, .05, 1.7, '#1f3f78', 0, .32, 0, g, 0); s.rotation.x = .36; box(.05, .5, .05, '#8b959c', 0, 0, -.6, g); });
-  const sign = face(4.4, 1.1, picture(880, 220, g => { g.fillStyle = '#fff'; g.font = `600 170px ${sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('cronus', 440, 105); }), 3.3, top + .68, .9, scene, .02); sign.material.color.set('#0b4f58'); [1.7, 4.9].forEach(x => box(.05, .5, .05, '#0b4f58', x, top, .86));
+  const sign = face(4.4, 1.1, picture(880, 220, g => { g.fillStyle = '#fff'; g.font = `600 108px ${sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Business Central', 440, 118); }), 3.3, top + .68, .9, scene, .02); sign.material.color.set('#0b4f58'); [1.7, 4.9].forEach(x => box(.05, .5, .05, '#0b4f58', x, top, .86));
 
   /* Business Experts MEA: a board on the roof and a billboard by the road. Unlit material, so the brand colours stay exact, day and night */
   const logoTex = new T.Texture(); logoTex.colorSpace = T.SRGBColorSpace; logoTex.anisotropy = 8;
@@ -216,7 +216,7 @@
   { const x = -8.3; cyl(.5, .5, .05, '#fff', x, .72, .7); cyl(.04, .04, .72, '#8b959c', x, 0, .7); cyl(.028, .028, 2.3, '#d8b48c', x, .4, .7, scene, 8); put(new T.ConeGeometry(1.25, .5, 8), mat(red), x, 2.55, .7); cone(.8, .32, snow, x, 2.52, .7, scene, 8); [-1, 1].forEach(s => { box(.44, .06, .44, '#fff', x + s * .85, .42, .7, scene, .025); cyl(.03, .1, .42, '#8b959c', x + s * .85, 0, .7); }); person(x - .85, .04, .7, 2, 'bear', { sit: true, ry: 1.05 }); person(x + .85, .04, .7, 3, 'elf', { sit: true, ry: -1.05, long: true });
     [-.2, .2].forEach(s => cyl(.06, .05, .11, '#fff', x + s, .77, .8)); cyl(.15, .15, .02, '#e9ecec', x, .77, .55); agent('EX', '#0b8a95', x + .05, 1.55, 1.2); paper(x + .1, .8, .95, [.2, 1, .5], .5, .16, .34);
     fir(-10.7, 0, -.7, 1.45); fir(-10.1, 0, -3.3, 1.9); fir(-7.35, 0, -2.6, 2.35, 'outdoor'); [[-6.75, -1.1, .42, red, gold], [-7.9, -.95, .5, '#2b7cd3', '#ffffff'], [-7.3, -.6, .34, gold, red]].forEach(([a, z, k, c, d], i) => gift(a, 0, z, k, c, d, scene, i));
-    const t = group(9, 0, .2); box(2.6, 1.6, 1.45, '#ffffff', -.35, .42, 0, t, .06); box(.95, 1.15, 1.4, '#0f8a93', 1.5, .3, 0, t, .14); box(.5, .42, 1.42, '#23343f', 1.68, .92, 0, t, .05); [-1.1, 1.35].forEach(a => { const w = put(new T.CylinderGeometry(.3, .3, 1.5, 28), mat('#22282d'), a, .3, 0, t); w.rotation.x = Math.PI / 2; const c = put(new T.CylinderGeometry(.14, .14, 1.52, 20), mat('#cfd6da'), a, .3, 0, t); c.rotation.x = Math.PI / 2; }); face(1.9, .55, picture(380, 110, g => { g.fillStyle = '#0b4f58'; g.font = `600 84px ${sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('cronus', 190, 52); }), -.35, 1.25, .735, t);
+    const t = group(9, 0, .2); box(2.6, 1.6, 1.45, '#ffffff', -.35, .42, 0, t, .06); box(.95, 1.15, 1.4, '#0f8a93', 1.5, .3, 0, t, .14); box(.5, .42, 1.42, '#23343f', 1.68, .92, 0, t, .05); [-1.1, 1.35].forEach(a => { const w = put(new T.CylinderGeometry(.3, .3, 1.5, 28), mat('#22282d'), a, .3, 0, t); w.rotation.x = Math.PI / 2; const c = put(new T.CylinderGeometry(.14, .14, 1.52, 20), mat('#cfd6da'), a, .3, 0, t); c.rotation.x = Math.PI / 2; });
     /* the truck is dressed as a reindeer */
     box(2.6, .12, 1.45, snow, -.35, 1.97, 0, t, .06); ball(.14, '#e3202f', 2.03, .78, 0, t, { emissive: '#ff1a1a', emissiveIntensity: .5 }); [-1, 1].forEach(k => { const a = group(1.45, 1.42, k * .4, 0, t); a.rotation.x = k * .3; box(.07, .62, .07, '#7c5a3e', 0, 0, 0, a, .03); [[.2, .7], [.38, -.7]].forEach(([yy, q]) => { const m = box(.06, .32, .06, '#7c5a3e', -Math.sin(q) * .14, yy, 0, a, .025); m.rotation.z = q; }); }); }
 
