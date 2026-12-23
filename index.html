@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=202612231648">
 </head>
 <body>
 <header class="mast"><a href="#top">What’s new in Business Central</a><nav aria-label="Main"><a href="#copilot">Copilot</a><a href="#agents">Agents</a><a href="#dates">Dates</a><a href="#all">All features</a><a href="#connect">Connect</a></nav></header>
@@ -59,13 +59,10 @@
   <h2>Copilot</h2>
   <div class="body">
     <p class="intro">Copilot opens beside the page you are working on, and sees only what the signed-in user is allowed to see.</p>
-    <div class="uneven">
+    <div class="three">
       <figure><button class="shot" type="button"><img src="img/copilot-email.jpg" width="1144" height="1572" loading="lazy" alt="Copilot drafting a cash planning email in Outlook format from payables and receivables figures"></button><figcaption>The follow-up question: draft the cash-planning email. The figures carry over, and the draft opens in Outlook.</figcaption></figure>
-      <div>
-        <figure><button class="shot" type="button"><img src="img/copilot-models.jpg" width="1144" height="730" loading="lazy" alt="Copilot model menu with Auto, Quick response, Think deeper, Claude and GPT"></button><figcaption>Leave the model on Auto, or choose one.</figcaption></figure>
-        <p>Through Work IQ, Copilot also draws on your organization’s work. Ask it to prepare you for a customer meeting and it finds the meeting, then adds that customer’s sales, margin, open orders and payment habits.</p>
-        <p>It reads files and searches the web. Acting on files comes next.</p>
-      </div>
+      <figure><button class="shot" type="button"><img src="img/copilot-models.jpg" width="1144" height="730" loading="lazy" alt="Copilot model menu with Auto, Quick response, Think deeper, Claude and GPT"></button><figcaption>Leave the model on Auto, or choose one.</figcaption></figure>
+      <div><p>Through Work IQ, Copilot also draws on your organization’s work. Ask it to prepare you for a customer meeting and it finds the meeting, then adds that customer’s sales, margin, open orders and payment habits.</p><p>It reads files and searches the web. Acting on files comes next.</p></div>
     </div>
   </div>
 </section>
@@ -84,9 +81,14 @@
       </tbody>
     </table>
 
-    <h3>Building your own</h3>
+  </div>
+</section>
+<section id="own">
+  <h2>Your own agents</h2>
+  <div class="body">
+    <p class="intro">Describe an agent in plain language, test it in a sandbox, then deploy it.</p>
     <div class="cols">
-      <p>Custom agents are written in natural language and tested in a sandbox. Each has its own identity, permissions and profile, and keeps a timeline and a log of its reasoning. They can be packaged into apps and deployed across environments.</p>
+      <p>Each custom agent has its own identity, permissions and profile, and keeps a timeline and a log of its reasoning. They can be packaged into apps and deployed across environments.</p>
       <p>The Business Central MCP server opens the same data to Copilot Studio, AI Foundry and other MCP hosts. Agents can use API pages and queries as tools, or query tables no API exposes under the user’s own permissions. Handing tasks to custom agents this way is coming.</p>
     </div>
     <p class="note">Custom agents and MCP tools use Copilot credits.</p>
@@ -126,9 +128,15 @@
       </tbody>
     </table>
     <p>Indexes, SIFT indexes included, can now be turned on or off from the client or from AL.</p>
+  </div>
+</section>
+<section id="testing">
+  <h2>Testing</h2>
+  <div class="body">
+    <p class="intro">Page scripting is generally available.</p>
     <div class="script">
       <img src="img/scripting.jpg" width="249" height="512" loading="lazy" alt="Page Scripting pane listing recorded steps">
-      <div><h3>Page scripting is generally available</h3><p>Record what a user does, or generate the script with AI, then replay it as an acceptance test. No AL code. Scripts can now select several rows in a grid and check the text of messages and errors.</p></div>
+      <div><p>Record what a user does, or generate the script with AI, then replay it as an acceptance test. No AL code. Scripts can now select several rows in a grid and check the text of messages and errors.</p></div>
     </div>
   </div>
 </section>
@@ -140,10 +148,15 @@
       <img src="img/statement-plain.jpg" width="800" height="1118" loading="lazy" alt="Customer statement with a plain white layout">
       <img src="img/statement-brand.jpg" width="728" height="1021" loading="lazy" alt="The same customer statement with a pink branded header, footer and background">
     </div>
+  </div>
+</section>
+<section id="data">
+  <h2>Data</h2>
+  <div class="body">
+    <p class="intro">Business Central data can now be mirrored to Microsoft Fabric.</p>
     <div class="uneven flip">
       <figure><button class="shot" type="button"><img src="img/powerbi.jpg" width="1280" height="718" loading="lazy" alt="Power BI ABC analysis report with sales by class, category and item"></button><figcaption>ABC analysis in Power BI, one of 80 new or enhanced reports.</figcaption></figure>
       <div>
-        <h3>Mirrored to Microsoft Fabric</h3>
         <p>In public preview. Pick the tables, and data flows to Fabric in near real time without going through Business Central APIs. Several companies share one schema.</p>
         <p>Microsoft’s own Power BI apps run on it since version 29.1.</p>
         <p><a href="https://aka.ms/bcFabric">aka.ms/bcFabric</a></p>
@@ -168,7 +181,7 @@
   <div class="body">
     <p class="intro">Microsoft counts more than 160 new features in the last 12 months. Here are 97 of them.</p>
     <div class="filter"><label for="q">Filter</label><input id="q" type="search" autocomplete="off" placeholder="VAT, Shopify, approval"><span id="count" role="status"></span></div>
-    <div id="index"></div>
+    <div class="pick"><div id="areas" role="group" aria-label="Areas"></div><div id="index"></div></div>
   </div>
 </section>
 </div>
@@ -184,9 +197,9 @@
 </main>
 
 <dialog id="zoom" aria-label="Screenshot at full size"><button type="button">Close</button><div><img id="big" alt=""></div></dialog>
-<script src="js/data.js"></script>
-<script src="js/site.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/cronus.js"></script>
+<script src="js/data.js?v=202612231648"></script>
+<script src="js/site.js?v=202612231648"></script>
+<script src="js/logo.js?v=202612231648"></script>
+<script src="js/cronus.js?v=202612231648"></script>
 </body>
 </html>

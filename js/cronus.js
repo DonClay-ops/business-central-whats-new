@@ -92,9 +92,32 @@
   const board = (x, y, z, w, post, ry = 0) => { const h = w * .66, g = group(x, y, z, ry); [-.32, .32].forEach(k => box(.09, post + .1, .09, '#5d6a72', k * w, 0, -.08, g)); box(w + .2, h + .2, .1, '#ffffff', 0, post, 0, g); const f = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: logoTex, toneMapped: false })); f.position.set(0, post + h / 2 + .1, .056); f.userData.live = true; g.add(f); };
   board(-2.85, top, .7, 1.75, .12); board(10.1, 0, -2.5, 4, 2.4, -.1);
 
+  /* Clocks: one small display, drawn once and hung in every room, always showing the time of the story */
+  const clockCanvas = document.createElement('canvas'); clockCanvas.width = 288; clockCanvas.height = 112;
+  const clockTex = new T.CanvasTexture(clockCanvas); clockTex.colorSpace = T.SRGBColorSpace; clockTex.anisotropy = 8;
+  const clockMat = new T.MeshBasicMaterial({ map: clockTex, toneMapped: false }), segs = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
+  let shown = -1;
+  const setClock = mins => {
+    if (mins === shown) return; shown = mins;
+    const g = clockCanvas.getContext('2d'), t = 11, W = 40, H = 76, bar = { a: [0, 0, W, t], g: [0, H / 2 - t / 2, W, t], d: [0, H - t, W, t], f: [0, 0, t, H / 2], b: [W - t, 0, t, H / 2], e: [0, H / 2, t, H / 2], c: [W - t, H / 2, t, H / 2] };
+    g.fillStyle = '#0c1214'; g.fillRect(0, 0, 288, 112);
+    const s = String(Math.floor(mins / 60)).padStart(2, '0') + String(mins % 60).padStart(2, '0');
+    [...s].forEach((n, i) => { const x = [24, 80, 168, 224][i]; for (const k in bar) { g.fillStyle = segs[n].includes(k) ? '#ffc94d' : '#1a2326'; const [a, b, c, d] = bar[k]; g.fillRect(x + a, 18 + b, c, d); } });
+    g.fillStyle = '#ffc94d'; g.fillRect(138, 40, 11, 11); g.fillRect(138, 64, 11, 11); clockTex.needsUpdate = true;
+  };
+  const clock = (x, y, z = -1.68, s = 1) => { const g = group(x, y, z); g.scale.setScalar(s); box(1.06, .46, .08, '#20282b', 0, -.23, 0, g, .03); const f = new T.Mesh(geo('clock', () => new T.PlaneGeometry(.98, .381)), clockMat); f.position.z = .046; g.add(f); };
+  clock(X[0] + 1.2, F2 + 1.9); clock(1.35, F2 + 1.95); clock(X[2] - 1.35, F2 + 1.95); clock(X[0] + .02, 1.87, -1.45, .9); clock(-1.2, 1.78, -1.62); clock(X[2] + .95, 2.2, -1.62, .9); clock(-1.05, B + 1.5, -1.6, 1.1);
+
+  /* Outside there is no wall to hang one on, so somebody just knows */
+  const thought = new T.Mesh(new T.PlaneGeometry(2.3, 1.72), new T.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false, map: picture(512, 384, g => {
+    const puffs = [[120, 150, 78], [205, 100, 88], [310, 96, 90], [392, 150, 80], [320, 200, 84], [205, 204, 84]];
+    const blob = (d, c) => { g.fillStyle = c; puffs.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r + d, 0, 7); g.fill(); }); [[376, 306, 24], [424, 350, 13]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r + d, 0, 7); g.fill(); }); };
+    blob(5, '#16191b'); blob(0, '#fff'); g.fillStyle = '#16191b'; g.font = `600 72px ${sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('It’s 1 pm!', 256, 152);
+  }) })); thought.position.set(-10.15, 2.5, 1.5); thought.renderOrder = 5; scene.add(thought);
+
   /* sales office */
   { const y = F2 + .06, d = desk(-.75, y, .1, 0); screen(-.2, .76, -.1, 0, d); person(-1.05, y, .72, 1, '#2b7cd3', { sit: true, ry: 2.75, long: true }); box(.5, .08, .46, '#46546b', -1.05, y + .34, .72, scene, .04); cyl(.03, .03, .34, '#46546b', -1.05, y, .72);
-    const e = desk(1, y, -.75, 0); screen(0, .76, -.1, 0, e); person(1.35, y, .35, 3, '#f0b429', { ry: -.6 }); plant(-1.65, y, -1.2, 1.2); pendant(-.6, F2 + HT, .2); pendant(1, F2 + HT, -.3);
+    const e = desk(1, y, -.75, 0); screen(0, .76, -.1, 0, e); person(1.35, y, .35, 3, '#f0b429', { ry: -.6 }); plant(-1.65, y, -1.2, 1.2); pendant(-.6, F2 + HT, .2);
     face(1.5, .8, picture(300, 160, g => { g.fillStyle = '#fff'; g.fillRect(0, 0, 300, 160); ['#0078d4', '#2b9bd6', '#0f8a93', '#53b9a4'].forEach((c, i) => { g.fillStyle = c; g.fillRect(28 + i * 64, 130 - [44, 70, 60, 100][i], 40, [44, 70, 60, 100][i]); }); }), -.6, y + 1.5, -1.73);
     agent('SO', '#0b8a95', .35, y + 1.55, .35); paper(-1.25, y + .78, .12, [-1.4, 1.2, .8], 0); }
 
@@ -110,12 +133,12 @@
 
   /* shop: the TOKYO guest chair in its four colours */
   { const y = .06, x = X[0]; [['#e8d9bd', -1.35], ['#6a4028', -.45], ['#c3c7cb', .45], ['#5c6b45', 1.35]].forEach(([c, dx], i) => { cyl(.52, .52, .1, '#ffffff', x + dx, y, i % 2 ? -.35 : .45); lounge(x + dx, y + .1, i % 2 ? -.35 : .45, c, .25 - i * .16); });
-    box(3.4, .06, .4, '#c79a70', x, y + 1.5, -1.5); [-1.4, -1, -.55, .1, .5, 1.2].forEach((dx, i) => cyl(.09 + i % 2 * .04, .11, .26 + i % 3 * .1, ['#0f8a93', '#d9733f', '#f0c34e', '#2b7cd3', '#e8d9bd', '#c7502f'][i], x + dx, y + 1.56, -1.5)); person(x + .05, y, 1.15, 2, '#c7502f', { ry: 2.7 }); pendant(x - .9, HT, .3, '#0f6d78'); pendant(x + .9, HT, .3, '#0f6d78'); }
+    box(3.4, .06, .4, '#c79a70', x, y + 1.5, -1.5); [-1.45, -1.15, -.85, .85, 1.15, 1.45].forEach((dx, i) => cyl(.09 + i % 2 * .04, .11, .26 + i % 3 * .1, ['#0f8a93', '#d9733f', '#f0c34e', '#2b7cd3', '#e8d9bd', '#c7502f'][i], x + dx, y + 1.56, -1.5)); person(x + .05, y, 1.15, 2, '#c7502f', { ry: 2.7 }); pendant(x - 1.35, HT, .3, '#0f6d78'); pendant(x + 1.2, HT, .3, '#0f6d78'); }
 
   /* workshop */
   { const y = .06; box(2.7, .12, .7, '#2f3b46', -.35, y + .62, .3, scene, .04); [-1.5, -.35, .8].forEach(x => box(.09, .62, .5, '#77828a', x, y, .3)); [0, 1, 2].forEach(i => { const s = live(group(0, y + .74, .3)); box(.34, .22, .34, ['#d9733f', '#e8d9bd', '#0f8a93'][i], 0, 0, 0, s, .04); moving.push(t => { s.position.x = -1.55 + ((t * .16 + i / 3) % 1) * 2.4; }); });
     box(.8, 1.3, .8, '#0f8a93', 1.35, y, -.1, scene, .07); box(.5, .3, .04, '#d7f0f1', 1.35, y + .8, .31, scene, 0, { emissive: '#7fe3e0', emissiveIntensity: .5 }); const arm = live(group(1.35, y + 1.3, -.1)); cyl(.12, .16, .2, '#f0b429', 0, 0, 0, arm); const u = box(.12, .62, .12, '#f0b429', 0, .15, 0, arm, .04); u.rotation.z = .3; const f = box(.7, .1, .1, '#f0b429', -.42, .68, 0, arm, .04); f.rotation.z = .25; moving.push(t => { arm.rotation.y = Math.sin(t * .9) * .5 - .4; });
-    person(-.9, y, -.55, 3, '#f0b429', { ry: .1 }); box(2.4, .9, .05, '#8794a0', -.7, y + 1.2, -1.72); [0, 1, 2, 3, 4, 5].forEach(i => box(.07, .4 + i % 3 * .1, .05, ['#c7502f', '#fbfbfa', '#f0b429'][i % 3], -1.7 + i * .38, y + 1.4, -1.67)); pendant(-.5, HT, .2, '#f0b429'); }
+    person(-.9, y, -.55, 3, '#f0b429', { ry: .1 }); box(2.4, .9, .05, '#8794a0', -.7, y + 1.2, -1.72); [3, 4, 5].forEach(i => box(.07, .4 + i % 3 * .1, .05, ['#c7502f', '#fbfbfa', '#f0b429'][i % 3], -1.7 + i * .38, y + 1.4, -1.67)); pendant(-.5, HT, .2, '#f0b429'); }
 
   /* warehouse and quality bench, coffee beans on the scale */
   { const y = .06, x = X[2]; [-1.55, 0, 1.55].forEach(dx => box(.06, 2, .06, '#1f5fa8', x + dx, y, -1.2)); [.1, .8, 1.5].forEach((h, j) => { box(3.2, .05, .7, '#d9733f', x, y + h, -1.35); [0, 1, 2, 3, 4].forEach(i => { if ((i + j) % 4 !== 3) box(.46, .3 + (i + j) % 3 * .08, .46, ['#c99b66', '#b98a5e', '#d8b48c'][(i + j) % 3], x - 1.25 + i * .62, y + h + .05, -1.3, scene, .02); }); });
@@ -164,14 +187,24 @@
   let w = 0, h = 0, phone = false, now = 0, seen = true, raf = 0, last = 0, slow = 0, ratio = Math.min(devicePixelRatio, 1.5), lit = -1, still = false, px = 0, py = 0, mx = 0, my = 0;
   const where = () => { /* which stop is centred, as a fraction */
     const line = phone ? innerHeight * .72 : innerHeight * .5; let p = 0;
-    stops.forEach((s, i) => { const r = s.getBoundingClientRect(), n = stops[i + 1]?.getBoundingClientRect(); if (r.top <= line) { const edge = n ? n.top : Infinity, soft = innerHeight * .5; p = i + (n ? Math.max(0, Math.min(1, 1 - (edge - line) / soft)) : 0); } });
+    stops.forEach((s, i) => { const r = s.getBoundingClientRect(), n = stops[i + 1]?.getBoundingClientRect(); if (r.top <= line) { const edge = n ? n.top : Infinity, soft = innerHeight * (phone ? .2 : .5); p = i + (n ? Math.max(0, Math.min(1, 1 - (edge - line) / soft)) : 0); } });
     return p;
+  };
+  const hours = [480, 490, 570, 660, 705, 780, 870, 980, 1140];
+  /* the opening shot: whatever the window's shape, the model fills the space between the words and the time bar */
+  const start = { d: 37, y: 3.1 }, words = document.querySelector('.open'), bar = stage.querySelector('.ruler');
+  const fit = () => {
+    if (phone) { start.d = 0; start.y = 3.1; return; }
+    const top0 = words.getBoundingClientRect().top, low = Math.max(...[...words.children].map(e => e.getBoundingClientRect().bottom)) - top0 + 14, high = h - bar.offsetHeight - 14;
+    const k = Math.max(8, Math.min((high - low) / 10.3, w / 25)); start.d = h / (2 * Math.tan(Math.PI * 13 / 180) * k); start.y = 1.95 + ((low + high) / 2 - h / 2) / k;
   };
   const pose = p => {
     const i = Math.min(view.length - 1, Math.floor(p)), j = Math.min(view.length - 1, i + 1), k0 = p - i, k = k0 * k0 * (3 - 2 * k0);
-    const v = view[i].map((a, n) => mix(a, view[j][n], k)), L = [light[i], light[j]], pull = Math.sin(Math.PI * k) * 3.5;
+    view[0][1] = start.y; const v = view[i].map((a, n) => mix(a, view[j][n], k)), L = [light[i], light[j]], pull = Math.sin(Math.PI * k) * 3.5;
     const narrow = phone ? Math.max(1, 1.42 / cam.aspect) * (p < .5 ? .95 : .92) : Math.max(1, 1.6 / cam.aspect);
-    const dist = (v[2] + (i && j < 8 ? pull : 0)) * narrow;
+    const far = n => n || phone ? view[n][2] * narrow : start.d, dist = mix(far(i), far(j), k) + (i && j < 8 ? pull * narrow : 0);
+    const near = Math.round(p), clockAt = Math.abs(p - near) < .04 ? hours[near] : Math.round(mix(hours[i], hours[j], p - i)); setClock(clockAt);
+    const pop = Math.max(0, Math.min(1, 1.6 - Math.abs(p - 5) * 3)); thought.visible = pop > 0; thought.scale.setScalar(Math.max(.01, pop));
     cam.position.set(v[0] + v[4] + px * .7, v[1] + v[3] - py * .35, dist); cam.lookAt(v[0], v[1], 0);
     const shift = phone ? 0 : Math.min(1, p) * .2; cam.setViewOffset(w, h, -shift * w, 0, w, h);
     colour[0].set(L[0][0]).lerp(new T.Color(L[1][0]), k); colour[1].set(L[0][1]).lerp(new T.Color(L[1][1]), k);
@@ -191,9 +224,9 @@
     pose(now); if (Math.abs(now - lit) > .02) { lit = now; gl.shadowMap.needsUpdate = true; } gl.render(scene, cam); if (seen && !document.hidden && !calm.matches && (!still || now !== goal)) raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  const size = () => { w = stage.clientWidth; h = stage.clientHeight; if (!w || !h) return; phone = innerWidth < 860; gl.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); wake(); };
+  const size = () => { w = stage.clientWidth; h = stage.clientHeight; if (!w || !h) return; phone = innerWidth < 860; gl.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); wake(); };
   now = where(); size(); logo.src = LOGO; stage.prepend(gl.domElement);
-  const ro = new ResizeObserver(size); ro.observe(stage);
+  const ro = new ResizeObserver(size); ro.observe(stage); document.fonts?.ready.then(size);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }); io.observe(stage);
   addEventListener('scroll', wake, { passive: true }); document.addEventListener('visibilitychange', wake);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
